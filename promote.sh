@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-version=${1:?expected semantic version}
+version=${1:?Укажите версию в формате 1.0.0}
 [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
 registry=localhost:18081
 source="$registry/docker/ssamatyya1/pipeline-lab:$version"
