@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-export VERSION=${1:?expected semantic version}
+export VERSION=${1:?Укажите версию в формате 1.0.0}
 [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
 compose=(docker compose -f docker-compose.deploy.yml)
 SECONDS=0

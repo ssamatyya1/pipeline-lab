@@ -1,3 +1,4 @@
+# Сервис получает только проверенные версии из release.
 name: pipeline-deploy
 services:
   app:
