@@ -131,6 +131,26 @@ jobs:
           openssl rand -hex 32 > jcr-keys/master.key
           echo "DB_PASSWORD=$(openssl rand -hex 24)" > .env
           bash jcr.sh
+      - name: Проверка первого развертывания через кеш JCR
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/lesson1.yml" <<'YAML'
+          services:
+            app:
+              image: localhost:18081/docker/ssamatyya1/pipeline-lab:latest
+              ports: ["127.0.0.1:8080:8000"]
+          YAML
+          dc=(docker compose -p lesson1 -f "$RUNNER_TEMP/lesson1.yml")
+          "${dc[@]}" pull
+          "${dc[@]}" up -d --no-build
+          "${dc[@]}" ps
+          sha=$(docker inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$("${dc[@]}" ps -q app)")
+          echo "Revision: $sha"
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          curl -fsS --retry 8 --retry-all-errors --retry-delay 1 localhost:8080/health | tee /dev/stderr | jq -e '.status == "ok"'
+          curl -fsS localhost:8080/ | tee /dev/stderr | jq -e --arg sha "$sha" '.version == $sha'
+          "${dc[@]}" down -t 1
+          jf rt s 'docker-ghcr-cache/ssamatyya1/pipeline-lab/latest/manifest.json'
       - name: Проверка кеша, выпуска релизов и отката
         run: |
           set -euo pipefail
@@ -139,6 +159,8 @@ jobs:
             bash promote.sh "$v"
             bash deploy.sh "$v"
           done
+          jf rt s 'docker-ghcr-cache/ssamatyya1/pipeline-lab/1.0.0/manifest.json'
+          jf rt s 'docker-staging-local/pipeline-lab/1.0.0/manifest.json'
           echo "Rollback"
           bash deploy.sh 1.0.0
           echo "Restore"
