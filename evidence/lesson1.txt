@@ -1,0 +1,27 @@
+2026-12-21T20:46:29.7036772Z lesson1-app-1   localhost:18081/docker/ssamatyya1/pipeline-lab:latest   "python -m flask --a…"   app       1 second ago   Up Less than a second   127.0.0.1:8080->8000/tcp
+2026-12-21T20:46:29.7637226Z Revision: 0d020175a3652ba747342d2ee5a492f7a1f91e0b
+2026-12-21T20:46:29.7703549Z {"status":"ok"}
+2026-12-21T20:46:29.7772642Z {"health_url":"/health","service":"demo-app","version":"0d020175a3652ba747342d2ee5a492f7a1f91e0b"}
+2026-12-21T20:46:31.0262228Z     "path": "docker-ghcr-cache/ssamatyya1/pipeline-lab/latest/manifest.json",
+2026-12-21T20:46:31.0539600Z Promoting 0.1.0
+2026-12-21T20:46:48.4046119Z {"status":"ok"}
+2026-12-21T20:46:48.4111787Z {"service":"demo-app","version":"0.1.0"}
+2026-12-21T20:46:48.4123656Z deploy 0.1.0 in 4 s
+2026-12-21T20:46:48.4126257Z Promoting 1.0.0
+2026-12-21T20:47:17.2914469Z {"status":"ok"}
+2026-12-21T20:47:17.2977181Z {"service":"demo-app","version":"1.0.0"}
+2026-12-21T20:47:17.2989286Z deploy 1.0.0 in 14 s
+2026-12-21T20:47:17.2992058Z Promoting 1.0.1
+2026-12-21T20:47:44.5127274Z {"status":"ok"}
+2026-12-21T20:47:44.5190690Z {"health_url":"/health","service":"demo-app","version":"1.0.1"}
+2026-12-21T20:47:44.5202163Z deploy 1.0.1 in 14 s
+2026-12-21T20:47:44.5630917Z     "path": "docker-ghcr-cache/ssamatyya1/pipeline-lab/1.0.0/manifest.json",
+2026-12-21T20:47:44.6052143Z     "path": "docker-staging-local/pipeline-lab/1.0.0/manifest.json",
+2026-12-21T20:47:44.6069433Z Rollback
+2026-12-21T20:47:58.5621811Z {"status":"ok"}
+2026-12-21T20:47:58.5683769Z {"service":"demo-app","version":"1.0.0"}
+2026-12-21T20:47:58.5696287Z deploy 1.0.0 in 14 s
+2026-12-21T20:47:58.5698826Z Restore
+2026-12-21T20:48:12.4879560Z {"status":"ok"}
+2026-12-21T20:48:12.4939008Z {"health_url":"/health","service":"demo-app","version":"1.0.1"}
+2026-12-21T20:48:12.4951514Z deploy 1.0.1 in 14 s
