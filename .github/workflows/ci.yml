@@ -1,5 +1,12 @@
 name: ci
 on:
+  workflow_dispatch:
+    inputs:
+      eula:
+        description: Accept the JFrog JCR EULA on the temporary lab host
+        type: boolean
+        required: true
+        default: false
   push:
     branches: [main]
     tags: ['v*']
@@ -102,3 +109,35 @@ jobs:
           jq -e '.status == "ok"' health.json
           curl -fsS http://localhost:8000/ | tee index.json
           jq -e --arg v "$VERSION" '.version == $v' index.json
+
+  lab:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jfrog/setup-jfrog-cli@v4
+        env:
+          JFROG_CLI_AVOID_NEW_VERSION_WARNING: 'true'
+      - name: Start isolated JCR
+        env:
+          ACCEPT_JCR_EULA: ${{ inputs.eula && 'yes' || 'no' }}
+        run: bash stand.sh
+      - name: Verify proxy and release cycle
+        run: |
+          set -euo pipefail
+          for v in 0.1.0 1.0.0 1.0.1; do
+            echo "Promoting $v"
+            bash promote.sh "$v"
+            bash deploy.sh "$v"
+          done
+          echo "Rollback"
+          bash deploy.sh 1.0.0
+          echo "Restore"
+          bash deploy.sh 1.0.1
+      - if: failure()
+        run: docker compose ps -a
+
