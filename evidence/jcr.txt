@@ -1,0 +1,39 @@
+2026-12-21T20:33:55.2153661Z docker	VIRTUAL	Docker
+2026-12-21T20:36:07.6080958Z docker-release-local	LOCAL	Docker
+2026-12-21T20:36:07.6089271Z docker-staging-local	LOCAL	Docker
+2026-12-21T20:36:07.6090442Z docker-ghcr	REMOTE	Docker
+2026-12-21T20:36:07.6091230Z docker	VIRTUAL	Docker
+2026-12-21T20:36:08.7480386Z Promoting 0.1.0
+2026-12-21T20:36:13.9682155Z Status: Downloaded newer image for localhost:18081/docker/ssamatyya1/pipeline-lab:0.1.0
+2026-12-21T20:36:16.1769958Z 20:36:16 [Info] Promoted image pipeline-lab to: docker-release-local repository.
+2026-12-21T20:36:16.2901869Z     "path": "docker-release-local/pipeline-lab/0.1.0/manifest.json",
+2026-12-21T20:36:30.6431520Z pipeline-deploy-app-1   localhost:18081/docker-release-local/pipeline-lab:0.1.0   "python -m flask --a…"   app       4 seconds ago   Up 3 seconds (healthy)   127.0.0.1:8080->8000/tcp
+2026-12-21T20:36:30.6541167Z {"status":"ok"}
+2026-12-21T20:36:30.6628010Z {"service":"demo-app","version":"0.1.0"}
+2026-12-21T20:36:30.6643502Z deploy 0.1.0 in 4 s
+2026-12-21T20:36:30.6646578Z Promoting 1.0.0
+2026-12-21T20:36:32.4013574Z Status: Downloaded newer image for localhost:18081/docker/ssamatyya1/pipeline-lab:1.0.0
+2026-12-21T20:36:34.1074541Z 20:36:34 [Info] Promoted image pipeline-lab to: docker-release-local repository.
+2026-12-21T20:36:34.1907930Z     "path": "docker-release-local/pipeline-lab/1.0.0/manifest.json",
+2026-12-21T20:36:58.5715334Z pipeline-deploy-app-1   localhost:18081/docker-release-local/pipeline-lab:1.0.0   "python -m flask --a…"   app       14 seconds ago   Up 3 seconds (healthy)   127.0.0.1:8080->8000/tcp
+2026-12-21T20:36:58.5821333Z {"status":"ok"}
+2026-12-21T20:36:58.5913640Z {"service":"demo-app","version":"1.0.0"}
+2026-12-21T20:36:58.5926329Z deploy 1.0.0 in 14 s
+2026-12-21T20:36:58.5929999Z Promoting 1.0.1
+2026-12-21T20:37:00.4530233Z Status: Downloaded newer image for localhost:18081/docker/ssamatyya1/pipeline-lab:1.0.1
+2026-12-21T20:37:02.0900008Z 20:37:02 [Info] Promoted image pipeline-lab to: docker-release-local repository.
+2026-12-21T20:37:02.1616059Z     "path": "docker-release-local/pipeline-lab/1.0.1/manifest.json",
+2026-12-21T20:37:26.5776232Z pipeline-deploy-app-1   localhost:18081/docker-release-local/pipeline-lab:1.0.1   "python -m flask --a…"   app       14 seconds ago   Up 3 seconds (healthy)   127.0.0.1:8080->8000/tcp
+2026-12-21T20:37:26.5896382Z {"status":"ok"}
+2026-12-21T20:37:26.5983973Z {"health_url":"/health","service":"demo-app","version":"1.0.1"}
+2026-12-21T20:37:26.5997449Z deploy 1.0.1 in 14 s
+2026-12-21T20:37:26.6000550Z Rollback
+2026-12-21T20:37:40.7132859Z pipeline-deploy-app-1   localhost:18081/docker-release-local/pipeline-lab:1.0.0   "python -m flask --a…"   app       14 seconds ago   Up 3 seconds (healthy)   127.0.0.1:8080->8000/tcp
+2026-12-21T20:37:40.7248108Z {"status":"ok"}
+2026-12-21T20:37:40.7336426Z {"service":"demo-app","version":"1.0.0"}
+2026-12-21T20:37:40.7347696Z deploy 1.0.0 in 14 s
+2026-12-21T20:37:40.7350703Z Restore
+2026-12-21T20:37:54.8309194Z pipeline-deploy-app-1   localhost:18081/docker-release-local/pipeline-lab:1.0.1   "python -m flask --a…"   app       14 seconds ago   Up 3 seconds (healthy)   127.0.0.1:8080->8000/tcp
+2026-12-21T20:37:54.8426895Z {"status":"ok"}
+2026-12-21T20:37:54.8512001Z {"health_url":"/health","service":"demo-app","version":"1.0.1"}
+2026-12-21T20:37:54.8525001Z deploy 1.0.1 in 14 s
