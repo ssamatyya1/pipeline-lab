@@ -1,0 +1,4 @@
+2026-12-21T20:10:37.2625652Z Digest: sha256:1de598c8305f3ffa2846c2413ad8fc4611284fedc84299a1f8130e1d42dc5b09
+2026-12-21T20:10:37.2626687Z Status: Downloaded newer image for ghcr.io/ssamatyya1/pipeline-lab:sha-4a5f47d19c3b1151a7e99fe47410c91a66e33913
+2026-12-21T20:10:43.9293156Z {"status":"ok"}
+2026-12-21T20:10:43.9391255Z {"health_url":"/health","service":"demo-app","version":"4a5f47d19c3b1151a7e99fe47410c91a66e33913"}

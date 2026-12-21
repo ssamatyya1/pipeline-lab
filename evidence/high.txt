@@ -1,0 +1,4 @@
+2026-12-21T20:04:13.9692846Z #10 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+2026-12-21T20:04:35.0955732Z Total: 51 (HIGH: 51, CRITICAL: 0)
+2026-12-21T20:04:35.0959338Z │ bsdutils      │ CVE-2026-76642  │ HIGH     │ affected     │ 1:2.41.5-0+deb13u1                │               │ util-linux: util-linux: failed external mount helper still   │
+2026-12-21T20:04:35.1164522Z ##[error]Process completed with exit code 1.

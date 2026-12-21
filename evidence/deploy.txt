@@ -1,0 +1,25 @@
+2026-12-21T20:14:10.0583178Z pipeline-deploy-app-1   localhost:18081/docker-release-local/pipeline-lab:0.1.0   "python -m flask --a…"   app       3 seconds ago   Up 3 seconds (healthy)   127.0.0.1:8080->8000/tcp
+2026-12-21T20:14:10.0685650Z {"status":"ok"}
+2026-12-21T20:14:10.0759761Z {"service":"demo-app","version":"0.1.0"}
+2026-12-21T20:14:10.0771910Z deploy 0.1.0 in 5 s
+2026-12-21T20:14:10.0774845Z release 0.1.0 in 11 s
+2026-12-21T20:14:27.5727779Z pipeline-deploy-app-1   localhost:18081/docker-release-local/pipeline-lab:1.0.0   "python -m flask --a…"   app       14 seconds ago   Up 3 seconds (healthy)   127.0.0.1:8080->8000/tcp
+2026-12-21T20:14:27.5834804Z {"status":"ok"}
+2026-12-21T20:14:27.5902243Z {"service":"demo-app","version":"1.0.0"}
+2026-12-21T20:14:27.5914950Z deploy 1.0.0 in 14 s
+2026-12-21T20:14:27.5917518Z release 1.0.0 in 17 s
+2026-12-21T20:14:45.3776781Z pipeline-deploy-app-1   localhost:18081/docker-release-local/pipeline-lab:1.0.1   "python -m flask --a…"   app       14 seconds ago   Up 3 seconds (healthy)   127.0.0.1:8080->8000/tcp
+2026-12-21T20:14:45.3875946Z {"status":"ok"}
+2026-12-21T20:14:45.3950123Z {"health_url":"/health","service":"demo-app","version":"1.0.1"}
+2026-12-21T20:14:45.3961130Z deploy 1.0.1 in 14 s
+2026-12-21T20:14:45.3963638Z release 1.0.1 in 18 s
+2026-12-21T20:14:45.3963899Z Rollback
+2026-12-21T20:14:59.3696243Z pipeline-deploy-app-1   localhost:18081/docker-release-local/pipeline-lab:1.0.0   "python -m flask --a…"   app       14 seconds ago   Up 3 seconds (healthy)   127.0.0.1:8080->8000/tcp
+2026-12-21T20:14:59.3804574Z {"status":"ok"}
+2026-12-21T20:14:59.3871296Z {"service":"demo-app","version":"1.0.0"}
+2026-12-21T20:14:59.3882052Z deploy 1.0.0 in 14 s
+2026-12-21T20:14:59.3884717Z Restore
+2026-12-21T20:15:13.9253111Z pipeline-deploy-app-1   localhost:18081/docker-release-local/pipeline-lab:1.0.1   "python -m flask --a…"   app       14 seconds ago   Up 3 seconds (healthy)   127.0.0.1:8080->8000/tcp
+2026-12-21T20:15:13.9354459Z {"status":"ok"}
+2026-12-21T20:15:13.9428537Z {"health_url":"/health","service":"demo-app","version":"1.0.1"}
+2026-12-21T20:15:13.9439478Z deploy 1.0.1 in 14 s

@@ -1,0 +1,8 @@
+2026-12-21T20:10:23.0176627Z Digest: sha256:6226a151e63017d52825d3df12ae41a8790a8ab1af43627a9e942f96dcd0d0af
+2026-12-21T20:10:23.0178929Z Status: Downloaded newer image for ghcr.io/ssamatyya1/pipeline-lab:sha-fcb3b928f9f42ea7ac9ab458880f9db1e2a76ae4
+2026-12-21T20:10:26.8519083Z curl: (22) The requested URL returned error: 500
+2026-12-21T20:10:28.8557209Z curl: (22) The requested URL returned error: 500
+2026-12-21T20:10:30.8594668Z curl: (22) The requested URL returned error: 500
+2026-12-21T20:10:32.8629151Z curl: (22) The requested URL returned error: 500
+2026-12-21T20:10:34.8665362Z curl: (22) The requested URL returned error: 500
+2026-12-21T20:10:35.0214265Z ##[error]Process completed with exit code 22.

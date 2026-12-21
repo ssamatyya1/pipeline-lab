@@ -1,0 +1,4 @@
+2026-12-21T20:02:15.2597943Z #9 [4/5] RUN pip install --no-cache-dir -r requirements.txt
+2026-12-21T20:02:31.3048687Z Total: 9 (CRITICAL: 9)
+2026-12-21T20:02:31.3098308Z │ zlib1g       │ CVE-2023-45853 │          │ will_not_fix │ 1:1.2.13.dfsg-1   │                  │ zlib: integer overflow and resultant heap-based buffer     │
+2026-12-21T20:02:31.3120929Z ##[error]Process completed with exit code 1.
