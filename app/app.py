@@ -1,3 +1,4 @@
+"""Сервис для проверки версии сборки и готовности контейнера."""
 import os
 
 from flask import Flask, jsonify
