@@ -12,13 +12,19 @@ YAML
 bash stand.sh
 base=http://localhost:18081/artifactory
 api() { curl --fail-with-body -sS -u admin:password "$@"; }
-api "$base/api/system/version"
+api "$base/api/system/version" | jq .version
 echo 'JCR EULA'
 api -X POST "$base/ui/jcr/eula/accept"
 echo 'Docker repositories'
 api "$base/api/repositories" | jq -r '.[]|[.key,.type,.packageType]|@tsv'
-docker compose exec -T artifactory cat "$conf/artifactory.repository.config.latest.json" > "$RUNNER_TEMP/repos.json"
-jq 'keys, (.. | objects | select(.key? | strings | startswith("docker")) | {key,fields:keys})' "$RUNNER_TEMP/repos.json" | head -250
-echo 'Создание docker-staging-local'
-api -X PUT -H 'Content-Type: application/json' -d '{"rclass":"local","packageType":"docker"}' "$base/api/repositories/docker-staging-local"
+docker compose exec -T artifactory cat "$conf/artifactory.repository.config.latest.json" | python3 configure.py > "$RUNNER_TEMP/repos.json"
+jq '.. | objects | to_entries[] | select(.key|test("^(key|url|repositories|enableTokenAuthentication|registryUrl)$";"i"))' "$RUNNER_TEMP/repos.json"
+docker compose exec -T artifactory sh -c 'cd "$1"; cp artifactory.config.latest.xml artifactory.config.import.xml; cat > artifactory.repository.config.import.json' sh "$conf" < "$RUNNER_TEMP/repos.json"
+docker compose restart artifactory
+docker compose up -d --wait --wait-timeout 420
+api "$base/api/repositories" | jq -r '.[]|[.key,.type,.packageType]|@tsv'
+echo password | docker login localhost:18081 -u admin --password-stdin
+echo password | jf c add pipeline-lab --url=http://localhost:18082 --user=admin --password-stdin --interactive=false --overwrite
+jf c use pipeline-lab
+jf rt ping
 
