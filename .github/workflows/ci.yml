@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       eula:
-        description: Accept the JFrog JCR EULA on the temporary lab host
+        description: Принимаю EULA JFrog JCR на временном учебном стенде
         type: boolean
         required: true
         default: false
@@ -78,7 +78,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Push scanned image
+      - name: Публикация проверенного образа
         env:
           TAGS: ${{ steps.meta.outputs.tags }}
         run: |
@@ -97,7 +97,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Check health and exact version
+      - name: Проверка готовности и версии приложения
         env:
           IMAGE: ${{ needs.docker.outputs.image }}
           VERSION: ${{ needs.docker.outputs.version }}
@@ -123,7 +123,7 @@ jobs:
       - uses: jfrog/setup-jfrog-cli@v4
         env:
           JFROG_CLI_AVOID_NEW_VERSION_WARNING: 'true'
-      - name: Start isolated JCR
+      - name: Настройка JCR и репозиториев Docker
         env:
           ACCEPT_JCR_EULA: ${{ inputs.eula && 'yes' || 'no' }}
         run: |
@@ -131,7 +131,7 @@ jobs:
           openssl rand -hex 32 > jcr-keys/master.key
           echo "DB_PASSWORD=$(openssl rand -hex 24)" > .env
           bash jcr.sh
-      - name: Verify proxy and release cycle
+      - name: Проверка кеша, выпуска релизов и отката
         run: |
           set -euo pipefail
           for v in 0.1.0 1.0.0 1.0.1; do
