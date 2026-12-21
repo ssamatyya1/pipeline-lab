@@ -10,7 +10,7 @@ docker tag "$source" "$stage"
 docker push "$stage"
 docker run -d --rm --name lab-check -p 127.0.0.1:18000:8000 "$stage"
 trap 'docker stop lab-check' EXIT
-curl -fsS --retry 5 --retry-connrefused localhost:18000/health | jq -e '.status=="ok"'
+curl -fsS --retry 5 --retry-all-errors localhost:18000/health | jq -e '.status=="ok"'
 curl -fsS localhost:18000/ | jq -e --arg v "$version" '.version==$v'
 jf rt docker-promote pipeline-lab docker-staging-local docker-release-local --source-tag="$version" --copy
 jf rt s "docker-release-local/pipeline-lab/$version/manifest.json"
