@@ -1,8 +1,8 @@
-# Стенд лабораторной: JFrog Container Registry — бесплатная версия
+# Стенд лабораторной: JFrog Container Registry - бесплатная версия
 # Artifactory с поддержкой docker-репозиториев.
 # ВАЖНО: artifactory-oss из artifactory-lab docker-репозитории
-# НЕ поддерживает (только generic/maven) — поэтому здесь JCR.
-# JCR требует PostgreSQL (встроенная Derby запрещена) — поднимаем рядом.
+# НЕ поддерживает (только generic/maven) - поэтому здесь JCR.
+# JCR требует PostgreSQL (встроенная Derby запрещена) - поднимаем рядом.
 services:
   postgres:
     image: postgres:16-alpine
