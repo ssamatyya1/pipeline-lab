@@ -1,1 +1,2 @@
+# В Linux сценариям Bash нужны окончания строк LF.
 *.sh text eol=lf
