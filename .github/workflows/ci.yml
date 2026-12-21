@@ -98,7 +98,7 @@ jobs:
           docker pull "$IMAGE"
           docker run -d --name demo -p 8000:8000 "$IMAGE"
           trap 'docker logs demo; docker rm -f demo' EXIT
-          curl -fsS --retry 5 --retry-connrefused --retry-delay 2 http://localhost:8000/health | tee health.json
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 2 http://localhost:8000/health | tee health.json
           jq -e '.status == "ok"' health.json
           curl -fsS http://localhost:8000/ | tee index.json
           jq -e --arg v "$VERSION" '.version == $v' index.json
