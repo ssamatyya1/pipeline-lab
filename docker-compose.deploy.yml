@@ -1,0 +1,12 @@
+name: pipeline-deploy
+services:
+  app:
+    image: localhost:18081/docker-release-local/pipeline-lab:${VERSION:-1.0.1}
+    ports:
+      - "127.0.0.1:8080:8000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/health',timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 10
