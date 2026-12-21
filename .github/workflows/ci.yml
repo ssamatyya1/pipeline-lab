@@ -1,6 +1,12 @@
 name: ci
 on:
   workflow_dispatch:
+    inputs:
+      eula:
+        description: Accept the JFrog JCR EULA on the temporary lab host
+        type: boolean
+        required: true
+        default: false
   push:
     branches: [main]
     tags: ['v*']
@@ -8,6 +14,7 @@ permissions:
   contents: read
 jobs:
   lint-test:
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -103,42 +110,39 @@ jobs:
           jq -e '.status == "ok"' health.json
           curl -fsS http://localhost:8000/ | tee index.json
           jq -e --arg v "$VERSION" '.version == $v' index.json
-  deploy-test:
+
+  lab:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
+    timeout-minutes: 18
     permissions:
       contents: read
       packages: read
     steps:
       - uses: actions/checkout@v4
-      - uses: docker/login-action@v3
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Test release and rollback using disposable Docker Registry
+      - uses: jfrog/setup-jfrog-cli@v4
+        env:
+          JFROG_CLI_AVOID_NEW_VERSION_WARNING: 'true'
+      - name: Start isolated JCR
+        env:
+          ACCEPT_JCR_EULA: ${{ inputs.eula && 'yes' || 'no' }}
+        run: |
+          mkdir -p jcr-keys
+          openssl rand -hex 32 > jcr-keys/master.key
+          echo "DB_PASSWORD=$(openssl rand -hex 24)" > .env
+          bash jcr.sh
+      - name: Verify proxy and release cycle
         run: |
           set -euo pipefail
-          docker run -d -p 127.0.0.1:18081:5000 registry:2
-          curl -fsS --retry 5 --retry-all-errors localhost:18081/v2/
           for v in 0.1.0 1.0.0 1.0.1; do
-            start=$SECONDS
-            src=ghcr.io/ssamatyya1/pipeline-lab:$v
-            stage=localhost:18081/docker-staging-local/pipeline-lab:$v
-            release=localhost:18081/docker-release-local/pipeline-lab:$v
-            docker pull "$src"
-            docker tag "$src" "$stage"
-            docker push "$stage"
-            docker run --rm -d --name verify -p 127.0.0.1:18000:8000 "$stage"
-            curl -fsS --retry 5 --retry-all-errors localhost:18000/health | jq -e '.status=="ok"'
-            curl -fsS localhost:18000/ | jq -e --arg v "$v" '.version==$v'
-            docker stop -t 1 verify
-            docker tag "$stage" "$release"
-            docker push "$release"
+            echo "Promoting $v"
+            bash promote.sh "$v"
             bash deploy.sh "$v"
-            echo "release $v in $((SECONDS-start)) s"
           done
           echo "Rollback"
           bash deploy.sh 1.0.0
           echo "Restore"
           bash deploy.sh 1.0.1
+      - if: failure()
+        run: docker compose ps -a
+
